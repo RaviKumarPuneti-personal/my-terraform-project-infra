@@ -27,22 +27,25 @@ resource "aws_instance" "example" {
   tags = {
     Name = "raman-HelloWorld-2"
   }
+}
 
 
 
 resource "aws_s3_bucket" "secure" {
   bucket = "ravi-s-p-s3-bucket"
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        sse_algorithm = "AES256"
-      }
-    }
-  }
-
   tags = {
     Name = "my-terraform-project-bucket"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "secure" {
+  bucket = aws_s3_bucket.secure.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
   }
 }
 
