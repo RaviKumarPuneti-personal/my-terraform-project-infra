@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: my-terraform-project-infra
+  description: Terraform-managed secured infrastructure
+  annotations:
+    github.com/project-slug: RaviKumarPuneti-personal/my-terraform-project-infra
+spec:
+  type: infrastructure
+  owner: platform-team
